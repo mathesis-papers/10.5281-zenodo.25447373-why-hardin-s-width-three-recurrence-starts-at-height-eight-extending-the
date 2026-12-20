@@ -5,13 +5,15 @@
 Hardin’s empirical recurrence from n = 4 and Mathar’s series (OEIS A206981, revision 17, first formula) follow from the two-column enumeration of Dougherty-Bliss et al. (2024–25, companion example A206981). The column count of Munarini and Zagaglia Salvi (pp. 3–5) gives 4F(n+1)² binary n × 2 arrays avoiding 010 and 101. We extend the enumeration by determining the recurrence order with separate change weights. Unequal positive change weights raise the least order from three to four. At width three, eight row pairs have no continuation. They account for the sole exception to the order-five relation among n ≥ 6, a discrepancy of 16 at n = 7. At widths three through seven we prove sharp orders 5, 11, 25, 50, 86 and sharp starting heights 8, 14, 28, 54, 93. The recurrences persist with the first two rows fixed.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25447374](https://doi.org/10.5281/zenodo.25447374)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25447373](https://doi.org/10.5281/zenodo.25447373)
 - License: CC-BY-4.0
 - Version: 5
 - Mathesis record: [hardin-a206981-width-two-recurrence](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin-a206981-width-two-recurrence?version=5)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Why Hardin's width-three recurrence starts at height eight. Extending the enumeration of Dougherty-Bliss et al. for Hardin's width-two recurrence and Mathar's series. Mathesis, version 5. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin-a206981-width-two-recurrence?version=5
+Haobo Ma, Wenlin Zhang (2026). Why Hardin's width-three recurrence starts at height eight. Extending the enumeration of Dougherty-Bliss et al. for Hardin's width-two recurrence and Mathar's series. Mathesis, version 5. https://doi.org/10.5281/zenodo.25447374
 
 ## Statement progress
 
