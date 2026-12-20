@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Why Hardin's width-three recurrence starts at height eight. Extending the enumeration of Dougherty-Bliss et al. for Hardin's width-two recurrence and Mathar's series},pdfauthor={Haobo Ma and Wenlin Zhang},pdfsubject={Binary arrays, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Why Hardin's width-three recurrence\\starts at height eight\\[3pt]
+\large Extending the enumeration of Dougherty-Bliss et al.\\[-2pt]
+\large for Hardin's width-two recurrence and Mathar's series}
+\author{Haobo Ma$^{1}$ \qquad Wenlin Zhang$^{2,1}$\\[3pt]
+\small $^{1}$ChronoAI Pte Ltd, Singapore\\
+\small $^{2}$National University of Singapore, Singapore}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+
+\begin{abstract}
+Hardin's empirical recurrence from $n=4$ and Mathar's series (OEIS A206981,
+revision~17, first formula \cite{two}) follow from the two-column enumeration
+of Dougherty-Bliss et al.\ \cite{db} (2024--25, companion example A206981).
+The column count of Munarini and Zagaglia Salvi \cite[pp.~3--5]{mz}
+gives $4F_{n+1}^2$ binary $n\times2$ arrays avoiding $010$ and $101$.
+We extend the enumeration by determining the recurrence order with separate
+change weights. Unequal positive change weights raise the least order
+from three to four. At width three, eight row pairs have no continuation.
+They account for the sole exception to the order-five relation among
+$n\ge6$, a discrepancy of $16$ at $n=7$. At widths three through seven
+we prove sharp orders $5,11,25,50,86$ and sharp starting heights
+$8,14,28,54,93$. The recurrences persist with the first two rows fixed.
+\end{abstract}
+
+\section{Two independent columns}
+Write $T(n,k)$ for the number of binary $n\times k$ rectangles avoiding
+$010$ and $101$ in three consecutive cells of any row, column or diagonal
+of either slope \cite{table}. How early can a shortest recurrence begin?
+At width two every such triple is vertical. The two columns are independent,
+so $a_n=T(n,2)$ is a square and has least order three. At width three the
+order-five relation holds at height six, fails at seven and holds from
+eight on. Counting completions explains the interruption.
+
+Munarini and Zagaglia Salvi \cite[p.~3, \S2]{mz} give the two-to-one
+adjacent XOR map onto length-$(n-1)$ binary words without adjacent ones
+and the count $v_n=2f_n$ for $n\ge1$, with $f_0=f_1=1$.
+Their switch refinement is in \cite[pp.~4--5, \S3, Second formula]{mz}.
+In the XOR word the number of ones is the number of changes. The number
+of such words with $i$ ones is $\binom{n-i}{i}$. Independence of the columns
+therefore recovers both $a_n=4F_{n+1}^2$ and the joint distribution in
+Theorem~\ref{main} from their map. Here $f_n=F_{n+1}$.
+Dougherty-Bliss et al.\ \cite{db} compute the width-two series by
+finite-state enumeration. Their horizontal and vertical tests suffice
+here. Their series includes the empty array, so subtracting one gives
+\eqref{gf}. At width three the diagonals matter.
+
+The transfer calculations of 28 November 2026 \cite{r3,r5} give the
+recurrences at widths two and three. Jarosciak \cite{jar} gives an
+independent hand proof at width two and a Lean~4 proof of the initial
+counts and recurrence for the literal arrays. We retain the two change counts
+separately to determine exactly when the order drops.
+
+\begin{theorem}\label{main}
+Let $F_0=0$, $F_1=1$ and $F_{m+2}=F_{m+1}+F_m$ for $m\ge0$.
+For $n\ge1$ the number of arrays counted by $a_n$ with exactly $i$ changes
+between consecutive entries in the first column and $j$ in the second is
+\[
+   4\binom{n-i}{i}\binom{n-j}{j}
+   \qquad(0\le i,j\le\lfloor n/2\rfloor).
+\]
+Neither column can have more than $\lfloor n/2\rfloor$ changes. In particular $a_n=4F_{n+1}^2$, and
+\begin{align}
+ a_n&=2a_{n-1}+2a_{n-2}-a_{n-3}\qquad(n\ge4),\label{rec}\\
+ \sum_{n\ge1}a_n x^n&=\frac{4x(1+2x-x^2)}{(1+x)(1-3x+x^2)}.\label{gf}
+\end{align}
+\end{theorem}
+\begin{proof}
+Mark a gap between consecutive bits if they differ. A forbidden triple
+occurs exactly at a pair of adjacent marks. Given the top bit, copying across
+unmarked gaps and flipping across marked ones recovers the column uniquely.
+For marked positions $1\le p_1<\dots<p_i\le n-1$ at distance at least two,
+subtract $r-1$ from $p_r$. Since $p_i\ge2i-1$ for $i>0$, we have $2i\le n$. The map gives an arbitrary $i$-subset of
+$\{1,\ldots,n-i\}$, with inverse given by addition. Choosing both top bits gives the factor four, even for $n=1$.
+
+Fix the first bit and let $P_n(t)$ be the sum over legal sets of marks, giving each set
+of size $i$ weight $t^i$. Put $P_0(t)=P_1(t)=1$. A final unmarked gap
+leaves weight sum $P_{n-1}(t)$. A final mark forces its predecessor,
+if present, to be blank. Hence
+\[
+ P_n(t)=P_{n-1}(t)+tP_{n-2}(t)\quad(n\ge2),
+ \qquad P_n(1)=F_{n+1}.
+\]
+The convention at zero supplies the single marked choice when $n=2$.
+Independence gives $a_n=4P_n(1)^2$. For $n\ge4$ set $u=F_n$ and
+$v=F_{n-1}$. Since $F_{n+1}=u+v$ and $F_{n-2}=u-v$, the identity
+$(u+v)^2+(u-v)^2=2u^2+2v^2$ gives \eqref{rec}.
+
+The series starts at height one, even though the empty rectangle has one
+filling. Multiplication by $1-2x-2x^2+x^3$ kills all degrees from four on.
+The first three coefficients are $4$, $16-8=8$ and $36-32-8=-4$.
+The multiplier has constant term one in $\mathbb Z[[x]]$.
+Dividing by this unit and factoring it as $(1+x)(1-3x+x^2)$ gives \eqref{gf}.
+\end{proof}
+
+\begin{corollary}\label{shift}
+For $n\ge1$, $a_n=4(\mathrm{A080097}(n-1)+1)$ and
+$T(n,1)=\mathrm{A006355}(n+2)=2F_{n+1}$.
+\end{corollary}
+\begin{proof}
+Ettl's second empirical formula in \cite{two} reads
+\textquotedblleft $a(n)=(\mathrm{A080097}(n)+1)*4$\textquotedblright.
+Since $b_m=\mathrm{A080097}(m)=F_{m+2}^2-1$ starts at $m=0$ \cite{cat},
+it gives $16$ at $n=1$ instead of $4$. The shift follows as in
+\cite{jar}. Further, subtracting $1/(1-x)$ from \eqref{gf} divided by
+$4x$ gives Lang's series $x(3-x)/((1-x^2)(1-3x+x^2))$ for $b_m$.
+Multiplication by its denominator gives Arndt's recurrence
+$b_m=3b_{m-1}-3b_{m-3}+b_{m-4}$ for $m\ge4$.
+Also $b_m-b_{m-1}=F_mF_{m+3}$ by difference of squares, giving
+Lang's sum by telescoping from $b_0=0$.
+
+For the second identity duplicate each end bit, giving three copies
+when $n=1$. The resulting runs all have length at least two, as required
+by \cite{runs}. Removing one bit at each end inverts the map since only
+interior singleton runs are forbidden in the original word.
+Equivalently, flipping every second bit turns the two forbidden triples
+into $000$ and $111$, giving F\"ul\"op's interpretation in \cite{runs}.
+Balado's odd-run count there follows too. Nonempty binary words with
+all run lengths odd have series $2L/(1-L)=2x/(1-x-x^2)$, where
+$L=x/(1-x^2)$ counts one run. At length $n+1$ this gives $2F_{n+1}$.
+\end{proof}
+
+\paragraph{A four-letter interpretation.}
+Column three of A245869 \cite{israel} counts words of length $m+2$ on
+$\{0,1,2,3\}$ in which each consecutive triple contains two letters
+summing to three. For $m\ge1$ this gives $a_{m+2}$. Indeed, complement
+both bits of every even row of a legal two-column array and read each
+row as a binary integer. In each triple both bit positions must now vary.
+This is equivalent to containing opposite vertices of the two-bit square.
+Without an opposite pair there are at most two distinct vertices, and
+they agree in some coordinate. Opposite vertices sum to three, and the
+same bit flips invert the construction.
+
+\section{What causes the order to drop?}
+The \emph{eventual order} is the least order of a homogeneous linear constant-coefficient
+recurrence valid on a tail. It equals the reduced denominator degree.
+Indeed a polynomial with constant term one multiplies the series to a
+polynomial precisely when its coefficients give such a recurrence.
+Every such multiplier is divisible by the reduced denominator.
+
+With first bits fixed, weighting changes by $s,t$ gives $P_n(s)P_n(t)$.
+The product rule \cite[\S2, (1)]{kz} suggests order four. Direct
+calculation handles cancellation even at repeated roots.
+
+\begin{theorem}\label{weights}
+Over any field the eventual order of $P_n(s)P_n(t)$ is four for
+distinct nonzero weights. For equal nonzero weights it is three,
+except in characteristic two, where it is two. With exactly one
+nonzero weight the order is two, and with neither it is one.
+\end{theorem}
+\begin{proof}
+Write $B=\sum_{n\ge0}P_n(s)P_n(t)x^n$ and
+$U=\sum_{n\ge1}P_n(s)P_{n-1}(t)x^n$, and let $V$ interchange $s,t$
+in $U$. Taking $P_{-1}=0$ extends the recursion to $n=1$. Expanding
+one or both factors gives
+\[
+ U=xB+sxV,\qquad V=xB+txU,\qquad
+ B-1=xB+sxV+txU+stx^2B.
+\]
+Since $(1-stx^2)U=x(1+sx)B$ and similarly for $V$, substitution gives
+\begin{equation}\label{wg}
+ B=\frac{1-stx^2}{1-x-(s+t+2st)x^2-stx^3+s^2t^2x^4}.
+\end{equation}
+If $st=0$ the numerator is one. Otherwise the denominator modulo
+$1-stx^2$ is $-(s+t)/(st)-2x$. In characteristic two this vanishes
+exactly for $s=t$, cancelling the quadratic. In other characteristics the linear remainder
+shares a root with the numerator exactly for $(s+t)^2=4st$, or $s=t$,
+cancelling one degree. Over the reals $4(B-1)$ counts both free first
+bits and has the same reduced denominator, giving order three in \eqref{rec}.
+\end{proof}
+
+\section{Why the third column delays the recurrence}
+
+Write $c_n=T(n,3)$. The first and last columns now interact through the
+middle bit of the intervening row. In the discussion of A206981
+\cite[revision 19]{history}, Howroyd asks whether the method extends to other
+columns of A206987 \cite{table}. Jarosciak writes,
+\textquotedblleft I'll stick with column 2 for now and try the same method on column 3 and possibly column 4\textquotedblright.
+His hand proof encodes changes within a column. At width three independent
+columns would give eight choices at height one instead of six.
+We classify pairs of successive rows to derive both formulas in A206982 \cite{three}.
+
+\begin{theorem}\label{third}
+The sequence $(c_n)_{n\ge1}$ satisfies Hardin's recurrence
+\[
+ c_n=2c_{n-1}+c_{n-2}+2c_{n-3}-c_{n-4}-2c_{n-5}
+ \qquad(n=6\text{ or }n\ge8).
+\]
+The only failure for $n\ge6$ is at $n=7$, where the left side exceeds
+the right by $16$. Barker's empirical generating function is
+\begin{equation}\label{threegf}
+ \sum_{n\ge1}c_n x^n=\frac{2x(1-x)(3+15x+5x^2+2x^3-8x^4-8x^5)}
+ {1-2x-x^2-2x^3+x^4+2x^5}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The legal rows are $000,001,011,100,110,111$. For consecutive rows
+$u,v,w$, indexed from 1 to 3, a vertical triple forces $w_i=v_i$ whenever
+$u_i\ne v_i$. The two diagonals force $w_{4-i}=v_2$ whenever
+$u_i\ne v_2$ for $i=1,3$. These are all the tests on a new legal row.
+
+Group the ordered pairs $(u,v)$ under simultaneous bit complementation
+and left-right reflection. We may take $u=000$ or $001$. For $000$,
+reflection still identifies $v$ with its reverse. For $001$ all six
+choices remain. In the table, each three-digit string in the last column
+is a possible $w$, followed by the class of $(v,w)$.
+\begin{center}
+\small
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Class & $(u,v)$ & Orbit size & Continuations\\
+\midrule
+$A$ & $000,000$ &2& $000\,A,\ 001\,B,\ 011\,D,\ 100\,B,\ 110\,D,\ 111\,E$\\
+$B$ & $000,001$ &4& $001\,B,\ 011\,C,\ 111\,E$\\
+    & $001,001$ &4& $000\,E,\ 001\,B,\ 011\,C$\\
+$C$ & $001,011$ &4& $011\,B,\ 111\,E$\\
+$D$ & $000,011$ &4& $111\,E$\\
+$E$ & $000,111$ &2& $111\,A$\\
+    & $001,000$ &4& $000\,A$\\
+    & $001,111$ &4& $111\,A$\\
+$X$ & $001,100$ &4& none\\
+    & $001,110$ &4& none\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, after $001,100$ the first column forces $w_1=1$ and
+the diagonal through the last bit of $001$ forces $w_1=0$.
+Both symmetries preserve legality, and all representatives in a class
+have the same successor multiplicities. The eight pairs in $X$ have
+no successor, and no pair leads to $X$.
+
+Let $v_n$ count arrays by final pair in the order $A,B,C,D,E$.
+The table gives the initial vector and the step $v_n\mapsto v_{n+1}$,
+\[
+ v_2=(2,8,4,4,10),\qquad
+ (a,b,c,d,e)\longmapsto(a+e,\,2a+b+c,\,b,\,2a,\,a+b+c+d).
+\]
+Every array has a unique prefix,
+so this counts each extension once. Iteration gives
+\[
+\begin{array}{c|rrrrr|r}
+ n&A&B&C&D&E&\text{sum}\\\hline
+ 3&12&16&8&4&18&58\\
+ 4&30&48&16&24&40&158\\
+ 5&70&124&48&60&118&420\\
+ 6&188&312&124&140&302&1066\\
+ 7&490&812&312&376&764&2754
+\end{array}
+\]
+In particular $v_7=2v_6+v_5+2v_4-v_3-2v_2$ componentwise.
+Linearity propagates this relation at every subsequent step.
+The component sum equals $c_n$ for $n\ge3$, but is $28=c_2-8$ at
+$n=2$. Substituting $c_2$ lowers the right side at height seven by $16$.
+All indices are at least three from height eight on. At height six
+direct substitution gives $1066=2\cdot420+158+2\cdot58-36-2\cdot6$.
+
+Let $Q$ be the denominator in \eqref{threegf}. Using $c_1=6$, $c_2=36$
+and the table, multiplication by $Q$ gives
+$6x+24x^2-20x^3-6x^4-20x^5+16x^7$,
+which factors as claimed.
+
+For a direct check of minimality, $Q(0)=1$ and $Q(1)=-1$ exclude the
+factors $x$ and $1-x$. Let $H$ denote the quintic in the numerator.
+Starting with $Q,H$ modulo five, successive Euclidean remainders are
+\[
+ 4x^4+x^3+4x^2+3x+3,\quad 4x^3+2x^2+3x,\quad 4x^2+3,\quad 1.
+\]
+By Gauss's lemma, a nonconstant common factor over $\mathbb Q$ could
+be taken primitive in $\mathbb Z[x]$, dividing both polynomials there.
+Its leading coefficient would divide both $2$ and $-8$, so it would
+retain positive degree modulo five and divide both reductions.
+The last remainder rules this out. By B\'ezout's identity the fraction
+is reduced over $\mathbb R$ too, giving order five by Section~2.
+\end{proof}
+
+\section{Prescribing the first two rows}
+
+Fix $k\ge2$. Let $R$ be the set of rows with no alternating triple.
+For $n\ge2$, write $r_n(u,v)$ for the number of rectangles starting with
+$(u,v)\in R^2$. Thus $r_2$ is the all-ones vector and
+$T(n,k)=\sum_{u,v} r_n(u,v)$. Use the linear map
+\begin{equation}\label{map}
+ (Mr)(u,v)=\sum_{w} r(v,w),
+\end{equation}
+where $w$ ranges over $R$ and must satisfy, for each $j$ and
+$\delta\in\{-1,0,1\}$ with $1\le j,j\pm\delta\le k$,
+\[
+  u_{j-\delta}\ne v_j\quad\Longrightarrow\quad w_{j+\delta}=v_j.
+\]
+These tests exclude exactly the vertical and diagonal triples centred
+in $v$. Removing the first row proves $r_{n+1}=Mr_n$. In particular
+every fixed width has a recurrence of order at most $|R|^2=4F_{k+1}^2$,
+by linear dependence of $r_2,\dots,r_{2+|R|^2}$ and propagation by $M$.
+
+For each of the five entries in the table, let $q_1,\dots,q_d$ be
+the signed coefficients in Hardin's first empirical formula
+\cite{three,four,five,six,seven}, in increasing lag order. Thus
+$q=(2,1,2,-1,-2)$ at width three. Put
+\[
+ Q(x)=1-\sum_{j=1}^d q_j x^j,\qquad
+ D_n=r_n-\sum_{j=1}^d q_jr_{n-j}\quad(n\ge d+2).
+\]
+
+\begin{theorem}\label{wide}
+At each listed width $D_n=0$ for every $n>h$. For the totals
+$T(n,k)$ the least eventual order over $\mathbb R$ is $d$, and the
+recurrence fails at $h$ by exactly $\Delta=\sum_{u,v}D_h(u,v)$.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Entry & $k$ & $|R|$ & $d$ & $h$ & $\#\{D_h\ne0\}$ & $\Delta$ & $g$ & $h-1-d$\\
+\midrule
+A206982&3& 6 & 5& 7& 8 & 16 &512&1\\
+A206983&4&10 &11&13&60 &408 &788&1\\
+A206984&5&16 &25&27&142&1060&433&1\\
+A206985&6&26 &50&53&38 & 48 &160&2\\
+A206986&7&42 &86&92& 4 &$-15360$&256&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+The finite calculation below gives $D_{h+1}=0$ in every coordinate.
+By \eqref{map}, $D_{n+1}=MD_n$, so this one equality proves every
+subsequent one. For the series $C=\sum_{n\ge1}T(n,k)x^n$ it follows that
+$QC=N$ is a polynomial of degree $h$ with leading coefficient $\Delta$.
+Here $T(1,k)=|R|$ and the constant term of $C$ is zero.
+
+The supplement gives all signed coefficients in \texttt{coefficients.txt}.
+The program \texttt{check.rs} implements the following two calculations.
+\begin{enumerate}
+\item Enumerate the $2^k$ bit strings, discarding those with an alternating
+triple. For every pair of survivors start with value one. Apply
+\eqref{map} $h-1$ times, retaining the vectors through $r_{h+1}$.
+Subtract the indicated linear combinations at $h$ and $h+1$ over the integers.
+The table gives the support size and sum at $h$. All five support sizes
+at $h+1$ are zero.
+\item Set $C_0=0$ and $C_i=T(i,k)$ for $i\ge1$. Compute
+$N_i=C_i-\sum_{j=1}^{\min(i,d)}q_jC_{i-j}$ for $0\le i\le h$. Reduce $N$ and $Q$ modulo the
+prime $1009$. Starting at $(N,Q)$ replace $(A,B)$ by
+$(B,A\bmod B)$ until $B=0$, without rescaling. The last nonzero
+polynomial is the constant $g$ displayed in the table.
+\end{enumerate}
+Neither $\Delta$ nor $-q_d$ is divisible by $1009$. As in Section~3,
+the leading coefficient of a primitive common factor would divide both,
+so its degree would survive reduction. The constant $g$ therefore
+implies coprimality over $\mathbb Q$ and hence over $\mathbb R$.
+By Section~2, $Q$ is the unique least-degree multiplier with constant
+term one. Since $\Delta\ne0$, no recurrence of order $d$ holds from
+any earlier height onward.
+\end{proof}
+
+Reversing the row order proves the same recurrence for a prescribed
+\emph{last} pair. Transposition preserves all four tests, giving the
+corresponding statements for strips of fixed height.
+
+\begin{corollary}\label{delay}
+On the span of $r_2,r_3,\ldots$, the minimal polynomial of $M$ is
+$y^{h-1-d}p(y)$, where $p(y)=y^dQ(1/y)$. The span has dimension $h-1$.
+\end{corollary}
+\begin{proof}
+An annihilator of $r_2$ annihilates its whole orbit. If $f(M)r_2=0$ and $f$ is monic of degree $m$, summing coordinates of
+$f(M)r_n=0$ gives the multiplier $x^m f(1/x)$ for the totals on a tail.
+Thus $Q$ divides $x^m f(1/x)$, so $p$ divides $f$ by reversal.
+The minimal polynomial divides $y^{h-1-d}p(y)$ since applying this
+product to $r_2$ gives $D_{h+1}$. Dropping one factor $y$ gives
+$D_h\ne0$. These facts force equality. The first dependence among
+successive iterates therefore occurs at degree $h-1$.
+\end{proof}
+
+\paragraph{Formal scope.}
+Jarosciak's \href{https://joe0.com/oeis/A206981/A206981.lean}{Lean~4 theorem
+\texttt{rt\_main\_511aaa06}} states $a_1=4$, $a_2=16$, $a_3=36$
+and \eqref{rec} for the literal array count by a row-pair transfer identity.
+The definitions exclude the two patterns in all four directions
+\cite[The Lean 4 proof]{jar}.
+For the same arrays, the \href{https://github.com/the-omega-institute/trureturing/blob/e277c80d045570daf43bd03b4e313f7ce457b4e2/D5/S1/Words/AdmissibleWords/HardinWidthTwoRecurrence.lean#L42-L76}{four-direction definitions}
+in Lean~4.35.0 with mathlib \texttt{56a005855ea1} give the statement of
+\href{https://github.com/the-omega-institute/trureturing/blob/e277c80d045570daf43bd03b4e313f7ce457b4e2/D5/S1/Words/AdmissibleWords/HardinWidthTwoRecurrence.lean#L185-L235}{\texttt{HardinWidthTwoRecurrence.result}}
+covering \eqref{rec} and \eqref{gf} after clearing the denominator in
+$\mathbb Z[[x]]$. Its private lemmas \texttt{column\_card} and
+\texttt{array\_count} state both unweighted counts for $n\ge1$.
+The refinements, shifts, and width-three argument have written proofs.
+Theorem~\ref{wide} and Corollary~\ref{delay} combine the written
+argument with the finite identities above.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}
+\bibitem{db} R. Dougherty-Bliss, C. Koutschan, N. Ter-Saakov and D. Zeilberger,
+\emph{The (Symbolic and Numeric) Computational Challenges of Counting 0-1 Balanced Matrices},
+\href{https://doi.org/10.54550/ECA2025V5S2R14}{Enumerative Combinatorics and Applications 5(2) (2025), S2R14},
+Theorem 2.2 and \S3. \href{https://arxiv.org/abs/2410.07435v2}{arXiv:2410.07435v2}.
+\href{https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/hardin.html}{Companion page} (10 October 2024, updated 3 February 2025),
+A206981 \href{https://sites.math.rutgers.edu/~zeilberg/tokhniot/inHardin7.txt}{input} and
+\href{https://sites.math.rutgers.edu/~zeilberg/tokhniot/oHardin7.txt}{output}.
+\bibitem{mz} E. Munarini and N. Zagaglia Salvi,
+\href{https://www.mat.univie.ac.at/~slc/wpapers/s49zagaglia.pdf}{\emph{Binary Strings Without Zigzags}},
+S\'eminaire Lotharingien de Combinatoire 49 (2004), B49h, \S\S2--3.
+\bibitem{israel} R.~H. Hardin, \href{https://oeis.org/A245869}{OEIS A245869},
+name and column-three cross-reference. R. Israel,
+\href{https://oeis.org/A245869/a245869.pdf}{recurrences for rows and columns}, 6 August 2024.
+\bibitem{two} R.~H. Hardin, \href{https://github.com/oeis/oeisdata/blob/571197984aeda7b8b680fe3a1f6a43f9898cd441/seq/A206/A206981.seq#L5-L18}{OEIS A206981}, revision 17. Name, formulas and offset.
+\bibitem{history} \href{https://oeis.org/history?seq=A206981}{OEIS A206981, revision history}.
+\href{https://oeis.org/history?seq=A206981&start=10}{Revisions 2 and 6}
+(R.~H. Hardin and M. Ettl), 14 (R.~J. Mathar) and 19 (discussion).
+\bibitem{table} R.~H. Hardin, \href{https://oeis.org/A206987}{OEIS A206987}, revision 9. Array definition and first column.
+\bibitem{three} R.~H. Hardin, \href{https://oeis.org/A206982}{OEIS A206982}, revision 11. Hardin's recurrence and C. Barker's generating function (2018).
+\bibitem{four} R.~H. Hardin, \href{https://github.com/oeis/oeisdata/blob/7d95608e7c94f8570f34ba7b8b77a32e1aad2c60/seq/A206/A206983.seq#L5-L8}{OEIS A206983}, revision 9. Width 4, line 8.
+\bibitem{five} R.~H. Hardin, \href{https://github.com/oeis/oeisdata/blob/7d95608e7c94f8570f34ba7b8b77a32e1aad2c60/seq/A206/A206984.seq#L5-L8}{OEIS A206984}, revision 10. Width 5, line 8.
+\bibitem{six} R.~H. Hardin, \href{https://github.com/oeis/oeisdata/blob/7d95608e7c94f8570f34ba7b8b77a32e1aad2c60/seq/A206/A206985.seq#L5-L8}{OEIS A206985}, revision 9. Width 6, line 8.
+\bibitem{seven} R.~H. Hardin, \href{https://github.com/oeis/oeisdata/blob/7d95608e7c94f8570f34ba7b8b77a32e1aad2c60/seq/A206/A206986.seq#L5-L8}{OEIS A206986}, revision 9. Width 7, line 8.
+\bibitem{cat} M. Catalani, \href{https://oeis.org/A080097}{OEIS A080097}, revision 57. Name, offset and formulas of Lang and Arndt.
+\bibitem{runs} \href{https://oeis.org/A006355}{OEIS A006355}, revision 235. Merca's formula and comments of Balado and F\"ul\"op.
+\bibitem{r3} \emph{179 more of R. H. Hardin's empirical recurrences proved by exact transfer matrices (round 3), with two OEIS typos corrected}.
+Is it solved? \href{https://isitsolved.com/journal/2611.00237}{iis:2611.00237}, 28 November 2026, row A206981.
+\bibitem{r5} \emph{178 more of R. H. Hardin's empirical recurrences proved by exact transfer matrices (round 5)}.
+Is it solved? \href{https://isitsolved.com/journal/2611.00258}{iis:2611.00258}, 28 November 2026, row A206982.
+\bibitem{jar} J. Jarosciak, \href{https://joe0.com/oeis/A206981/}{\emph{A proof of the recurrence for OEIS A206981}},
+Hand proof, note on the second formula and Lean 4 proof.
+\href{https://joe0.com/2026-12-12-rungtrees-latest-math-discoveries-whats-proven-whats-checked-and-whats-still-open/}{Discovery 3}, 12 December 2026.
+\bibitem{kz} M. Kauers and D. Zeilberger, \emph{Factorization of C-Finite Sequences},
+\href{https://doi.org/10.1007/978-3-319-73232-9_6}{Advances in Computer Algebra (2018), 131--147}.
+Equation (1) of \href{https://arxiv.org/abs/1601.02756v1}{arXiv:1601.02756v1}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

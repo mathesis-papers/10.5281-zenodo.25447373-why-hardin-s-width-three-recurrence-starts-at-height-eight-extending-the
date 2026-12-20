@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Why Hardin's width-three recurrence starts at height eight. Extending the enumeration of Dougherty-Bliss et al. for Hardin's width-two recurrence and Mathar's series"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-20"
+version: "5"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin-a206981-width-two-recurrence?version=5"
+license: "CC-BY-4.0"
